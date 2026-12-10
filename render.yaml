@@ -1,0 +1,20 @@
+# Render Blueprint — one free web service: API + Socket.io + built frontend.
+# Deploy: render.com -> New -> Blueprint -> select this repo -> Apply.
+# You will be prompted for MONGO_URI (see DEPLOY.md for the 2-minute
+# MongoDB Atlas setup). PORT is provided by Render automatically.
+services:
+  - type: web
+    name: atharva-realtime-chat
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: cd frontend && npm install && npm run build && cd ../backend && npm install --omit=dev
+    startCommand: node backend/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
