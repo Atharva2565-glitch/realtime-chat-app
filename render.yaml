@@ -8,7 +8,7 @@ services:
     runtime: node
     plan: free
     rootDir: .
-    buildCommand: cd frontend && npm install && npm run build && cd ../backend && npm install --omit=dev
+    buildCommand: cd frontend && NODE_ENV=development npm install && npm run build && cd ../backend && npm install --omit=dev
     startCommand: node backend/server.js
     healthCheckPath: /health
     envVars:
