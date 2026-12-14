@@ -4,6 +4,8 @@ A full-stack realtime chat (React + Express + Socket.io + MongoDB): pick a displ
 
 ![Chat UI: #general room with messages from two users, rooms sidebar with message counts, online list](docs/screenshot.png)
 
+**Live demo:** https://realtime-chat-app-td7i.onrender.com/
+
 ## Features
 
 - **Realtime messaging** — Socket.io rooms with instant delivery, per-room history (last 50 messages loaded on join, stored in MongoDB)
